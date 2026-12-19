@@ -136,6 +136,7 @@
     }
     nav {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-6);
@@ -145,6 +146,7 @@
     }
     nav ul {
       display: flex;
+      flex: 1 1 auto;
       flex-wrap: wrap;
       justify-content: flex-end;
       gap: var(--space-2) var(--space-6);
@@ -152,10 +154,13 @@
       margin-left: auto;
       padding: 0;
       list-style: none;
+      min-width: 0;
     }
     nav ul a {
-      display: inline-block;
-      padding-block: 0.55rem;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 0.2rem;
       border-bottom: 2px solid transparent;
       color: var(--text-muted);
       font-size: 0.9rem;
@@ -285,6 +290,9 @@
     .hero-socials a {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
       border-radius: var(--radius-sm);
     }
     .hero-socials img {
@@ -588,6 +596,13 @@
       gap: var(--space-4);
       min-width: 0;
     }
+    .contact-detail-link,
+    .contact-social-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      overflow-wrap: anywhere;
+    }
     .contact-list img {
       flex: 0 0 1.75rem;
       width: 1.75rem;
@@ -630,6 +645,16 @@
     footer p {
       margin: 0;
     }
+    @media (max-width: 960px) {
+      #hero {
+        grid-template-columns: minmax(0, 1.15fr) minmax(13rem, 0.85fr);
+        column-gap: var(--space-6);
+      }
+      .contact-layout {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+    }
     @media (max-width: 760px) {
       nav,
       main,
@@ -665,6 +690,45 @@
       .contact-layout,
       .contact-list {
         grid-template-columns: 1fr;
+      }
+      #experience article,
+      #certifications article,
+      #education article {
+        padding: var(--space-4);
+      }
+      #projects article {
+        padding: var(--space-4);
+      }
+    }
+    @media (max-width: 420px) {
+      :root {
+        --font-size-h1: clamp(2.35rem, 12vw, 3rem);
+      }
+      nav {
+        gap: var(--space-2);
+        width: min(100% - 1.25rem, var(--content-width));
+      }
+      nav ul {
+        column-gap: var(--space-2);
+        row-gap: var(--space-1);
+      }
+      nav ul a {
+        font-size: 0.8rem;
+        padding-inline: 0.1rem;
+      }
+      .theme-toggle {
+        width: 44px;
+        height: 44px;
+      }
+      main,
+      footer {
+        width: min(100% - 1.25rem, var(--content-width));
+      }
+      #hero > img {
+        width: min(68vw, 16rem);
+      }
+      #skills > ul li {
+        overflow-wrap: anywhere;
       }
     }
     @media (prefers-reduced-motion: reduce) {
