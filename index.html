@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio of Aaqib Arshad, Backend Software Engineer specializing in Python, Django, and Django REST Framework.">
   <title>Aaqib Arshad | Backend Software Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23059669'/%3E%3Cpath d='m26 20-12 12 12 12M38 20l12 12-12 12' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root {
       color-scheme: light;
@@ -89,6 +90,7 @@
       color: var(--color-accent-strong);
       text-decoration-thickness: 0.08em;
       text-underline-offset: 0.2em;
+      transition: color 160ms ease, text-decoration-color 160ms ease;
     }
     a:hover {
       color: var(--color-accent-strong);
@@ -144,6 +146,27 @@
       margin-inline: auto;
       padding-block: var(--space-3);
     }
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--secondary);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .nav-toggle:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--primary-fg);
+    }
+    .nav-toggle:focus-visible {
+      outline: 3px solid var(--color-highlight);
+      outline-offset: 3px;
+    }
     nav ul {
       display: flex;
       flex: 1 1 auto;
@@ -174,8 +197,8 @@
       color: var(--color-accent-strong);
     }
     nav ul a[aria-current="location"] {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--color-accent-strong);
+      color: var(--color-accent-strong);
     }
     .theme-toggle {
       display: inline-grid;
@@ -347,10 +370,12 @@
       font-weight: 700;
       font-size: 1.2rem;
       text-decoration: none;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
     }
     .hero-copy > p:nth-of-type(3) a:hover {
       background: var(--accent);
       border-color: var(--accent);
+      transform: translateY(-1px);
       text-decoration: none;
     }
     .hero-copy > p:nth-of-type(3) a + a {
@@ -372,13 +397,15 @@
     #hero > img {
       grid-column: 2;
       grid-row: 1;
-      width: min(100%, 22rem);
+      width: min(100%, 20rem);
+      height: 25rem;
       aspect-ratio: 4 / 5;
       justify-self: end;
-      border: 6px solid var(--surface);
-      border-radius: 50%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       background: var(--color-surface-soft);
       object-fit: cover;
+      object-position: center top;
       box-shadow: var(--shadow-card);
     }
     #about > p {
@@ -442,6 +469,18 @@
       border-radius: var(--radius-md);
       background: var(--surface);
       box-shadow: var(--shadow-card);
+      transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+    #experience article:hover,
+    #projects article:hover,
+    #certifications article:hover,
+    #education article:hover,
+    #experience article:focus-within,
+    #projects article:focus-within,
+    #certifications article:focus-within,
+    #education article:focus-within {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 44px rgba(17, 24, 21, 0.12);
     }
     #experience article,
     #certifications article,
@@ -564,15 +603,18 @@
       min-height: 2.75rem;
       padding: 0.65rem 1rem;
       border: 1px solid var(--primary);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-pill);
       background: var(--primary);
       color: var(--primary-fg);
       font-weight: 700;
+      font-size: 1.2rem;
       text-decoration: none;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
     }
     .contact-copy .contact-email-cta:hover {
-      border-color: var(--color-accent-strong);
-      background: var(--color-accent-strong);
+      border-color: var(--accent);
+      background: var(--accent);
+      transform: translateY(-1px);
     }
     #contact address {
       padding: var(--space-6);
@@ -624,7 +666,7 @@
     }
     .contact-detail-link:hover,
     .contact-social-link:hover {
-      color: var(--color-accent-strong);
+      color: var(--text-primary);
       text-decoration: underline;
       text-underline-offset: 0.2em;
     }
@@ -645,11 +687,39 @@
     footer p {
       margin: 0;
     }
-    @media (max-width: 960px) {
+    @media (max-width: 1080px) {
+      nav {
+        flex-wrap: wrap;
+        gap: var(--space-2);
+      }
+      .js .nav-toggle {
+        display: grid;
+      }
+      .js nav ul {
+        display: none;
+        flex: 1 0 100%;
+        flex-direction: column;
+        gap: 0;
+        margin: 0;
+      }
+      .js nav.is-open ul {
+        display: flex;
+      }
+      .js nav ul a {
+        width: 100%;
+        padding-inline: var(--space-2);
+      }
+    }
+    @media (max-width: 1080px) {
       #hero {
         grid-template-columns: minmax(0, 1.15fr) minmax(13rem, 0.85fr);
         column-gap: var(--space-6);
       }
+      #hero > img {
+        height: min(25rem, 47vw);
+      }
+    }
+    @media (max-width: 960px) {
       .contact-layout {
         grid-template-columns: 1fr;
         align-items: start;
@@ -678,7 +748,8 @@
       #hero > img {
         grid-column: 1;
         grid-row: 1;
-        width: min(62vw, 19rem);
+        width: min(62vw, 20rem);
+        height: min(25rem, 77.5vw);
         justify-self: start;
       }
       main > section {
@@ -726,6 +797,7 @@
       }
       #hero > img {
         width: min(68vw, 16rem);
+        height: min(20rem, 85vw);
       }
       #skills > ul li {
         overflow-wrap: anywhere;
@@ -735,6 +807,28 @@
       html {
         scroll-behavior: auto;
       }
+      body,
+      header,
+      article,
+      footer,
+      .theme-toggle,
+      a,
+      .hero-copy > p:nth-of-type(3) a,
+      .contact-copy .contact-email-cta {
+        transition: none;
+      }
+      #experience article:hover,
+      #projects article:hover,
+      #certifications article:hover,
+      #education article:hover,
+      #experience article:focus-within,
+      #projects article:focus-within,
+      #certifications article:focus-within,
+      #education article:focus-within,
+      .hero-copy > p:nth-of-type(3) a:hover,
+      .contact-copy .contact-email-cta:hover {
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -742,7 +836,12 @@
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <nav aria-label="Main navigation">
-      <ul>
+      <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+      <ul id="primary-navigation">
           <li><a href="#hero">Home</a></li>
           <li><a href="#about">whoami</a></li>
           <li><a href="#skills">Skills</a></li>
@@ -987,6 +1086,29 @@
 
   </style>
   <script>
+    const nav = document.querySelector("nav");
+    const navToggle = document.querySelector(".nav-toggle");
+    document.documentElement.classList.add("js");
+
+    function setNavigationOpen(isOpen) {
+      nav.classList.toggle("is-open", isOpen);
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.setAttribute("aria-label", `${isOpen ? "Close" : "Open"} navigation menu`);
+    }
+
+    navToggle.addEventListener("click", () => {
+      setNavigationOpen(navToggle.getAttribute("aria-expanded") !== "true");
+    });
+    nav.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener("click", () => setNavigationOpen(false));
+    });
+    nav.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        setNavigationOpen(false);
+        navToggle.focus();
+      }
+    });
+
     const themeToggle = document.querySelector(".theme-toggle");
     const savedTheme = (() => {
       try {
@@ -995,10 +1117,11 @@
         return null;
       }
     })();
-    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    // const systemPrefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
     const initialTheme = savedTheme === "light" || savedTheme === "dark"
       ? savedTheme
-      : systemPrefersDark ? "dark" : "light";
+      : "dark";
+      // : systemPrefersLight ? "light": "dark";
 
     function setTheme(theme, savePreference = false) {
       document.documentElement.dataset.theme = theme;
